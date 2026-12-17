@@ -376,33 +376,71 @@ function namePixels(name) {
 const FACE_N = 40;
 
 // Returns a 40x40 array of levels: 0 = empty (background), 1..6 = darkest last.
+// The background is whatever connects to the edges of the photo and matches its
+// colour, so it works on light and dark backdrops alike.
 async function faceLevels() {
   const file = ['avatar.jpg', 'avatar.jpeg', 'avatar.png'].map((f) => path.join(here, f));
   let found = null;
   for (const f of file) if (await exists(f)) found = f;
   if (!found) return { levels: silhouette(), photo: false };
-  const { data: px } = await sharp(found)
-    .rotate()
+  let img = sharp(found).rotate();
+  if (config.avatarCrop) img = img.extract(config.avatarCrop);
+  const { data: px } = await img
     .resize(FACE_N, FACE_N, { fit: 'cover', position: sharp.strategy.attention })
-    .grayscale()
-    .normalise()
+    .removeAlpha()
+    .blur(0.6)
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const at = (x, y) => px[y * FACE_N + x];
-  const border = [];
-  for (let i = 0; i < FACE_N; i++) border.push(at(i, 0), at(0, i), at(FACE_N - 1, i));
-  border.sort((a, b) => a - b);
-  const bg = border[Math.floor(border.length / 2)];
-  const isBg = (v) => Math.abs(v - bg) < 22 && bg > 140;
-  const face = [...px].filter((v) => !isBg(v));
-  const lo = Math.min(...face);
-  const hi = Math.max(...face);
+  const N = FACE_N;
+  const rgb = (i) => [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]];
+  const lum = (i) => 0.299 * px[i * 3] + 0.587 * px[i * 3 + 1] + 0.114 * px[i * 3 + 2];
+  // Background colour: the median of the top row and upper side columns.
+  const edge = [];
+  for (let k = 0; k < N; k++) edge.push(k, k * N, k * N + N - 1);
+  const pick = edge.filter((i) => i < N * N * 0.6);
+  const med = [0, 1, 2].map((c) => {
+    const v = pick.map((i) => rgb(i)[c]).sort((a, b) => a - b);
+    return v[Math.floor(v.length / 2)];
+  });
+  const medLum = 0.299 * med[0] + 0.587 * med[1] + 0.114 * med[2];
+  const sat = (i) => {
+    const c = rgb(i);
+    const mx = Math.max(...c);
+    return mx ? (mx - Math.min(...c)) / mx : 0;
+  };
+  // Distance from the backdrop: brightness difference plus colourfulness, so
+  // warm skin and dark hair both stand apart from a neutral backdrop.
+  const dist = (i) => Math.abs(lum(i) - medLum) + Math.max(0, sat(i) - 0.12) * 160;
+  const tol = config.avatarTolerance ?? 22;
+  const bg = new Uint8Array(N * N);
+  const queue = edge.filter((i) => dist(i) < tol);
+  queue.forEach((i) => (bg[i] = 1));
+  while (queue.length) {
+    const i = queue.pop();
+    const x = i % N;
+    const y = Math.floor(i / N);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+      const j = ny * N + nx;
+      if (!bg[j] && dist(j) < tol) {
+        bg[j] = 1;
+        queue.push(j);
+      }
+    }
+  }
+  const face = [];
+  for (let i = 0; i < N * N; i++) if (!bg[i]) face.push(lum(i));
+  face.sort((a, b) => a - b);
+  const lo = face[Math.floor(face.length * 0.03)] ?? 0;
+  const hi = face[Math.floor(face.length * 0.97)] ?? 255;
   const levels = [];
-  for (let y = 0; y < FACE_N; y++) {
-    for (let x = 0; x < FACE_N; x++) {
-      const v = at(x, y);
-      if (isBg(v)) levels.push(0);
-      else levels.push(1 + Math.round((1 - (v - lo) / Math.max(1, hi - lo)) * 5));
+  for (let i = 0; i < N * N; i++) {
+    if (bg[i]) levels.push(0);
+    else {
+      const t = Math.min(1, Math.max(0, (lum(i) - lo) / Math.max(1, hi - lo)));
+      levels.push(1 + Math.round((1 - t) * 5));
     }
   }
   return { levels, photo: true };

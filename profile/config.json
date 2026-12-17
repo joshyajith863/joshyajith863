@@ -1,7 +1,7 @@
 {
   "username": "joshyajith863",
   "displayName": "AJITH",
-  "role": "Developer building AI, deep learning and trading tools",
+  "role": "Building AI, deep learning & trading tools",
   "location": "Kerala, India",
   "about": [
     {
@@ -151,5 +151,11 @@
       "url": ""
     }
   ],
-  "accent": "red"
+  "accent": "red",
+  "avatarCrop": {
+    "left": 150,
+    "top": 115,
+    "width": 780,
+    "height": 780
+  }
 }
