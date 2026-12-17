@@ -10,9 +10,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack: Python, C, Java, JavaScript, HTML, CSS, PyTorch, TensorFlow, Keras, NumPy, Pandas, scikit-learn, Jupyter, Colab, Git, Linux" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages: Python 46%, Jupyter Notebook 22%, JavaScript 14%, C 9%, Java 6%, Other 3%" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages: Python 87%, Jupyter Notebook 10%, JavaScript 1%, Java 1%, Other 1%" width="49%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="1,070 contributions in the past year, longest streak 22 days" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="126 contributions in the past year, longest streak 4 days" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Projects" width="100%"></picture>
 
