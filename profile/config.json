@@ -1,0 +1,67 @@
+{
+  "username": "joshyajith863",
+  "displayName": "JOSHY",
+  "role": "Developer building AI, deep learning and trading tools",
+  "location": "",
+  "about": [
+    { "message": "Building a liquidity sweeper for beginner traders", "date": "today" },
+    { "message": "Training spatial models and deep learning labs", "date": "this week" },
+    { "message": "Shipped Nexus, an AI powered to-do app", "date": "Feb 2026" },
+    { "message": "Started writing code in C and Java", "date": "2022" }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "C", "icon": "c" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "TensorFlow", "icon": "tensorflow" },
+    { "name": "Keras", "icon": "keras" },
+    { "name": "NumPy", "icon": "numpy" },
+    { "name": "Pandas", "icon": "pandas" },
+    { "name": "scikit-learn", "icon": "scikitlearn" },
+    { "name": "Jupyter", "icon": "jupyter" },
+    { "name": "Colab", "icon": "googlecolab" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Linux", "icon": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "Liquidity-Sweeper-for-beginners",
+      "url": "https://github.com/joshyajith863/Liquidity-Sweeper-for-beginners",
+      "description": "A beginner friendly tool that spots liquidity sweeps on price charts.",
+      "language": "Python",
+      "tags": ["trading", "finance"]
+    },
+    {
+      "name": "Spatial_model",
+      "url": "https://github.com/joshyajith863/Spatial_model",
+      "description": "Experiments with models that learn from spatial data.",
+      "language": "Python",
+      "tags": ["ml", "research"]
+    },
+    {
+      "name": "nexus_to_do_ai",
+      "url": "https://github.com/joshyajith863/nexus_to_do_ai",
+      "description": "A to-do app with an AI assistant that plans your day.",
+      "language": "JavaScript",
+      "tags": ["ai", "productivity"]
+    },
+    {
+      "name": "whatsapp-windows-widget",
+      "url": "https://github.com/joshyajith863/whatsapp-windows-widget",
+      "description": "A small desktop widget that keeps WhatsApp one click away on Windows.",
+      "language": "Python",
+      "tags": ["desktop", "windows"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/joshyajith863" },
+    { "label": "Instagram", "icon": "instagram", "url": "" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "" },
+    { "label": "Email", "icon": "gmail", "url": "" }
+  ],
+  "accent": "red"
+}
