@@ -5,20 +5,20 @@
   "location": "Kerala, India",
   "about": [
     {
-      "message": "Building a liquidity sweeper for beginner traders",
-      "date": "today"
+      "message": "Building Spatial Copilot: blueprints into 3D",
+      "date": "Dec 2026"
     },
     {
-      "message": "Training spatial models and deep learning labs",
-      "date": "this week"
+      "message": "Trained image, text and price models in my DL lab",
+      "date": "Oct 2026"
     },
     {
-      "message": "Shipped Nexus, an AI powered to-do app",
-      "date": "Feb 2026"
+      "message": "Built an ML service that predicts liquidity sweeps",
+      "date": "Mar 2026"
     },
     {
-      "message": "Started writing code in C and Java",
-      "date": "2022"
+      "message": "First C and Java repos on GitHub",
+      "date": "Aug 2024"
     }
   ],
   "stack": [
@@ -91,37 +91,39 @@
     {
       "name": "Liquidity-Sweeper-for-beginners",
       "url": "https://github.com/joshyajith863/Liquidity-Sweeper-for-beginners",
-      "description": "A beginner friendly tool that spots liquidity sweeps on price charts.",
+      "description": "A FastAPI service that uses machine learning to predict liquidity sweeps.",
       "language": "Python",
       "tags": [
-        "trading",
-        "finance"
+        "ml",
+        "fastapi",
+        "trading"
       ]
     },
     {
       "name": "Spatial_model",
       "url": "https://github.com/joshyajith863/Spatial_model",
-      "description": "Experiments with models that learn from spatial data.",
+      "description": "Spatial Copilot: an AI assistant that turns 2D blueprints into interactive 3D environments.",
       "language": "Python",
       "tags": [
-        "ml",
-        "research"
+        "ai",
+        "vision",
+        "3d"
       ]
     },
     {
-      "name": "nexus_to_do_ai",
-      "url": "https://github.com/joshyajith863/nexus_to_do_ai",
-      "description": "A to-do app with an AI assistant that plans your day.",
-      "language": "JavaScript",
+      "name": "Deep-learning-dl-lab",
+      "url": "https://github.com/joshyajith863/Deep-learning-dl-lab",
+      "description": "Notebooks on image classification, review sentiment and Nifty 50 forecasting.",
+      "language": "Jupyter Notebook",
       "tags": [
-        "ai",
-        "productivity"
+        "deep learning",
+        "tensorflow"
       ]
     },
     {
       "name": "whatsapp-windows-widget",
       "url": "https://github.com/joshyajith863/whatsapp-windows-widget",
-      "description": "A small desktop widget that keeps WhatsApp one click away on Windows.",
+      "description": "A desktop gadget that watches WhatsApp Web and pops up your priority group chats.",
       "language": "Python",
       "tags": [
         "desktop",
